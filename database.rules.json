@@ -1,0 +1,29 @@
+{
+    "rules": {
+        ".read": true,
+        ".write": false,
+        "users": {
+            ".write": false
+        },
+        "records": {
+            ".write": true,
+            "$week": {
+                "$day": {
+                    "$user": {
+                        ".validate": "newData.isString() && (newData.val() === '0' || newData.val() === '1')"
+                    }
+                }
+            }
+        },
+        "total": {
+            ".write": true,
+            "$userIndex": {
+                "sumPerMonth": {
+                    "$month": {
+                        ".validate": "newData.isNumber()"
+                    }
+                }
+            }
+        }
+    }
+}
